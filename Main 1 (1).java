@@ -1,6 +1,6 @@
 import javax.swing.*;
 import java.awt.*;
-
+//Hola Soy Luis de 5to Sc
 // Clase Usuario
 class Usuario {
     private String nombreUsuario;
