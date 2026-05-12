@@ -4,9 +4,9 @@ import tkinter as tk
 from tkinter import messagebox
 
 
-# ==========================
+# =========================
 # BASE DE DATOS SIMULADA
-# ==========================
+# =========================
 # Diccionario que almacena usuarios y contraseñas (simula una base de datos local)
 UsuariosRegistrados = {
     "Admin123": "12345",
@@ -127,19 +127,20 @@ def MostrarVentanaRegistro():
     VentanaReg.geometry("350x250")
     
     # Etiqueta y campo para usuario
-    tk.Label(VentanaReg, text="Nuevo Usuario:").pack(pady=5)
-    CajaUsuario = tk.Entry(VentanaReg)
+    tk.Label(VentanaReg, text="Nuevo Usuario:", font=("Times New Roman", 12)).pack(pady=5)
+    CajaUsuario = tk.Entry(VentanaReg, font=("Times New Roman", 12))
     CajaUsuario.pack(pady=5)
     
     # Etiqueta y campo para contraseña (oculta con *)
-    tk.Label(VentanaReg, text="Crea una contraseña:").pack(pady=5)
-    CajaContrasena = tk.Entry(VentanaReg, show="*")
+    tk.Label(VentanaReg, text="Crea una contraseña:", font=("Times New Roman", 12)).pack(pady=5)
+    CajaContrasena = tk.Entry(VentanaReg, show="*", font=("Times New Roman", 12))
     CajaContrasena.pack(pady=5)
     
     # Botón para guardar el registro
     tk.Button(
         VentanaReg,
         text="Guardar Registro",
+        font=("Times New Roman", 12),
         command=lambda: RegistrarUsuario(CajaUsuario, CajaContrasena, VentanaReg)
     ).pack(pady=15)
 
@@ -156,19 +157,20 @@ def MostrarVentanaLogin():
     VentanaLog.geometry("350x250")
     
     # Campo usuario
-    tk.Label(VentanaLog, text="Ingresa tu usuario:").pack(pady=5)
-    CajaUsuario = tk.Entry(VentanaLog)
+    tk.Label(VentanaLog, text="Ingresa tu usuario:", font=("Times New Roman", 12)).pack(pady=5)
+    CajaUsuario = tk.Entry(VentanaLog, font=("Times New Roman", 12))
     CajaUsuario.pack(pady=5)
     
     # Campo contraseña
-    tk.Label(VentanaLog, text="Ingresa tu contraseña:").pack(pady=5)
-    CajaContrasena = tk.Entry(VentanaLog, show="*")
+    tk.Label(VentanaLog, text="Ingresa tu contraseña:", font=("Times New Roman", 12)).pack(pady=5)
+    CajaContrasena = tk.Entry(VentanaLog, show="*", font=("Times New Roman", 12))
     CajaContrasena.pack(pady=5)
     
     # Botón para iniciar sesión
     tk.Button(
         VentanaLog,
         text="Entrar al Sistema",
+        font=("Times New Roman", 12),
         command=lambda: IniciarSesion(CajaUsuario, CajaContrasena, VentanaLog)
     ).pack(pady=15)
 
@@ -189,7 +191,7 @@ def IniciarPrograma():
     tk.Label(
         VentanaPrincipal,
         text="--- Bienvenido ---",
-        font=("Arial", 14, "bold")
+        font=("Times New Roman", 14, "bold")
     ).pack(pady=20)
     
     # Botones del menú principal
@@ -197,6 +199,7 @@ def IniciarPrograma():
         VentanaPrincipal,
         text="1. Registrarse",
         width=20,
+        font=("Times New Roman", 12),
         command=MostrarVentanaRegistro
     ).pack(pady=10)
     
@@ -204,6 +207,7 @@ def IniciarPrograma():
         VentanaPrincipal,
         text="2. Iniciar sesión",
         width=20,
+        font=("Times New Roman", 12),
         command=MostrarVentanaLogin
     ).pack(pady=10)
     
@@ -211,6 +215,7 @@ def IniciarPrograma():
         VentanaPrincipal,
         text="3. Salir",
         width=20,
+        font=("Times New Roman", 12),
         command=VentanaPrincipal.destroy
     ).pack(pady=10)
     
