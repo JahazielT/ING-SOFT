@@ -4,9 +4,9 @@ import tkinter as tk
 from tkinter import messagebox
 
 
-# =========================
+# ==========================
 # BASE DE DATOS SIMULADA
-# =========================
+# ==========================
 # Diccionario que almacena usuarios y contraseñas (simula una base de datos local)
 UsuariosRegistrados = {
     "Admin123": "12345",
