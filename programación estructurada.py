@@ -14,9 +14,9 @@ UsuariosRegistrados = {
 }
 
 
-# =========================
+# ==========================
 # VALIDACIÓN DE DATOS
-# =========================
+# ==========================
 def ValidarDato(DatoIngresado):
     """
     Valida que el dato ingresado (usuario) solo contenga letras y números.
