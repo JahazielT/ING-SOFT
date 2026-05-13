@@ -1,6 +1,6 @@
 import javax.swing.*;
 import java.awt.*;
-import java.io.*; // <--- LIBRERÍA AGREGADA PARA LEER/ESCRIBIR ARCHIVOS
+import java.io.*; //LIBRERÍA AGREGADA PARA LEER/ESCRIBIR ARCHIVOS
 
 // Clase Usuario
 class Usuario {
@@ -50,8 +50,8 @@ public class Main extends JFrame {
         setSize(700, 500); // ventana más grande
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
-
-        Cargar_Usuarios_Archivo(); // <--- CARGAMOS LOS USUARIOS AL ABRIR EL PROGRAMA
+        // CARGAMOS LOS USUARIOS AL ABRIR EL PROGRAMA
+        Cargar_Usuarios_Archivo(); 
 
         cardLayout = new CardLayout();
         panelPrincipal = new JPanel(cardLayout);
@@ -268,8 +268,8 @@ public class Main extends JFrame {
 
         usuarios[contadorUsuarios] = new Usuario(uNew, cNew);
         contadorUsuarios++;
-
-        Guardar_Usuario_Archivo(uNew, cNew); // <--- GUARDAMOS EL USUARIO EN EL TXT
+        //GUARDAMOS EL USUARIO EN EL TXT
+        Guardar_Usuario_Archivo(uNew, cNew); 
 
         JOptionPane.showMessageDialog(null, "Registro exitoso");
 
@@ -321,11 +321,6 @@ public class Main extends JFrame {
             JOptionPane.showMessageDialog(null, "Usuario o contraseña incorrectos");
         }
     }
-
-    // ========================================================================
-    // NUEVOS MÉTODOS PARA GUARDAR Y LEER EL ARCHIVO DE TEXTO
-    // ========================================================================
-
     // Método para cargar los usuarios desde el archivo TXT al iniciar
     public void Cargar_Usuarios_Archivo() {
         try {
@@ -333,10 +328,8 @@ public class Main extends JFrame {
             if (!archivo.exists()) {
                 return; // Si el archivo no existe (es la primera vez), no hace nada
             }
-
             BufferedReader br = new BufferedReader(new FileReader(archivo));
             String linea;
-            
             // Lee línea por línea el archivo
             while ((linea = br.readLine()) != null) {
                 String[] datos = linea.split(","); 
