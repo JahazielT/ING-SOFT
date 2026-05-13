@@ -1,6 +1,7 @@
 import javax.swing.*;
 import java.awt.*;
-//Hola Soy Luis de 5to Sc
+import java.io.*; // <--- LIBRERÍA AGREGADA PARA LEER/ESCRIBIR ARCHIVOS
+
 // Clase Usuario
 class Usuario {
     private String nombreUsuario;
@@ -20,6 +21,11 @@ class Usuario {
     // Obtener nombre de usuario
     public String GetNombreUsuario() {
         return nombreUsuario;
+    }
+
+    // Obtener contraseña (AGREGADO PARA GUARDAR EN EL TXT)
+    public String GetContrasena() {
+        return contrasena;
     }
 }
 
@@ -45,6 +51,8 @@ public class Main extends JFrame {
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
+        Cargar_Usuarios_Archivo(); // <--- CARGAMOS LOS USUARIOS AL ABRIR EL PROGRAMA
+
         cardLayout = new CardLayout();
         panelPrincipal = new JPanel(cardLayout);
 
@@ -59,7 +67,6 @@ public class Main extends JFrame {
 
     // Pantalla de inicio (MENÚ PRINCIPAL)
     public JPanel CrearPantallaInicio() {
-
         JPanel panel = new JPanel();
         panel.setLayout(null);
 
@@ -84,27 +91,17 @@ public class Main extends JFrame {
         panel.add(btnLogin);
         panel.add(btnSalir);
 
-        btnRegistro.addActionListener(
-                e -> cardLayout.show(panelPrincipal, "registro")
-        );
-
-        btnLogin.addActionListener(
-                e -> cardLayout.show(panelPrincipal, "login")
-        );
-
-        btnSalir.addActionListener(
-                e -> System.exit(0)
-        );
+        btnRegistro.addActionListener(e -> cardLayout.show(panelPrincipal, "registro"));
+        btnLogin.addActionListener(e -> cardLayout.show(panelPrincipal, "login"));
+        btnSalir.addActionListener(e -> System.exit(0));
 
         return panel;
     }
 
     // Pantalla de login
     public JPanel CrearPantallaLogin() {
-
         JPanel contenedor = new JPanel(new GridBagLayout());
         JPanel panel = new JPanel(new GridBagLayout());
-
         panel.setPreferredSize(new Dimension(450, 300));
 
         GridBagConstraints gbc = new GridBagConstraints();
@@ -168,25 +165,17 @@ public class Main extends JFrame {
 
         panel.add(botones, gbc);
 
-        btnIngresar.addActionListener(
-                e -> Iniciar_Sesion()
-        );
-
-        btnVolver.addActionListener(
-                e -> cardLayout.show(panelPrincipal, "inicio")
-        );
+        btnIngresar.addActionListener(e -> Iniciar_Sesion());
+        btnVolver.addActionListener(e -> cardLayout.show(panelPrincipal, "inicio"));
 
         contenedor.add(panel);
-
         return contenedor;
     }
 
     // Pantalla de registro
     public JPanel CrearPantallaRegistro() {
-
         JPanel contenedor = new JPanel(new GridBagLayout());
         JPanel panel = new JPanel(new GridBagLayout());
-
         panel.setPreferredSize(new Dimension(500, 320));
 
         GridBagConstraints gbc = new GridBagConstraints();
@@ -250,22 +239,15 @@ public class Main extends JFrame {
 
         panel.add(botones, gbc);
 
-        btnRegistrar.addActionListener(
-                e -> Registrar_Usuario()
-        );
-
-        btnVolver.addActionListener(
-                e -> cardLayout.show(panelPrincipal, "inicio")
-        );
+        btnRegistrar.addActionListener(e -> Registrar_Usuario());
+        btnVolver.addActionListener(e -> cardLayout.show(panelPrincipal, "inicio"));
 
         contenedor.add(panel);
-
         return contenedor;
     }
 
     // Registrar usuario
     public void Registrar_Usuario() {
-
         String uNew = txtRegistroUsuario.getText();
         String cNew = new String(txtRegistroContrasena.getPassword());
 
@@ -275,23 +257,19 @@ public class Main extends JFrame {
         }
 
         if (!uNew.matches("[a-zA-Z0-9]+")) {
-            JOptionPane.showMessageDialog(
-                    null,
-                    "Error al registrar usuario.\nUtilice solo letras y números."
-            );
+            JOptionPane.showMessageDialog(null, "Error al registrar usuario.\nUtilice solo letras y números.");
             return;
         }
 
         if (Usuario_Existe(uNew)) {
-            JOptionPane.showMessageDialog(
-                    null,
-                    "El nombre de usuario ya está en uso."
-            );
+            JOptionPane.showMessageDialog(null, "El nombre de usuario ya está en uso.");
             return;
         }
 
         usuarios[contadorUsuarios] = new Usuario(uNew, cNew);
         contadorUsuarios++;
+
+        Guardar_Usuario_Archivo(uNew, cNew); // <--- GUARDAMOS EL USUARIO EN EL TXT
 
         JOptionPane.showMessageDialog(null, "Registro exitoso");
 
@@ -301,7 +279,6 @@ public class Main extends JFrame {
 
     // Iniciar sesión
     public void Iniciar_Sesion() {
-
         String usuario = txtLoginUsuario.getText();
         String contrasena = new String(txtLoginContrasena.getPassword());
 
@@ -326,29 +303,63 @@ public class Main extends JFrame {
 
     // Verificar si usuario existe
     public boolean Usuario_Existe(String usuario) {
-
         int i = 0;
-
         while (i < contadorUsuarios) {
             if (usuarios[i].GetNombreUsuario().equals(usuario)) {
                 return true;
             }
             i++;
         }
-
         return false;
     }
 
     // Mostrar mensaje de acceso
     public void Mostrar_Mensaje_Acceso(boolean acceso, String usuario) {
-
         if (acceso) {
             JOptionPane.showMessageDialog(null, "Bienvenido " + usuario);
         } else {
-            JOptionPane.showMessageDialog(
-                    null,
-                    "Usuario o contraseña incorrectos"
-            );
+            JOptionPane.showMessageDialog(null, "Usuario o contraseña incorrectos");
+        }
+    }
+
+    // ========================================================================
+    // NUEVOS MÉTODOS PARA GUARDAR Y LEER EL ARCHIVO DE TEXTO
+    // ========================================================================
+
+    // Método para cargar los usuarios desde el archivo TXT al iniciar
+    public void Cargar_Usuarios_Archivo() {
+        try {
+            File archivo = new File("usuarios.txt");
+            if (!archivo.exists()) {
+                return; // Si el archivo no existe (es la primera vez), no hace nada
+            }
+
+            BufferedReader br = new BufferedReader(new FileReader(archivo));
+            String linea;
+            
+            // Lee línea por línea el archivo
+            while ((linea = br.readLine()) != null) {
+                String[] datos = linea.split(","); 
+                if (datos.length == 2 && contadorUsuarios < usuarios.length) {
+                    usuarios[contadorUsuarios] = new Usuario(datos[0], datos[1]);
+                    contadorUsuarios++;
+                }
+            }
+            br.close();
+        } catch (IOException e) {
+            System.out.println("Error al cargar el archivo: " + e.getMessage());
+        }
+    }
+
+    // Método para guardar un nuevo usuario en el archivo TXT
+    public void Guardar_Usuario_Archivo(String usuario, String contrasena) {
+        try {
+            // El 'true' significa que va a añadir texto al final, sin borrar lo anterior
+            FileWriter fw = new FileWriter("usuarios.txt", true); 
+            fw.write(usuario + "," + contrasena + "\n");
+            fw.close();
+        } catch (IOException e) {
+            System.out.println("Error al guardar en el archivo: " + e.getMessage());
         }
     }
 
