@@ -1,6 +1,6 @@
 import javax.swing.*;
 import java.awt.*;
-import java.io.*; //LIBRERÍA AGREGADA PARA LEER/ESCRIBIR ARCHIVOS
+import java.io.*; 
 
 // Clase Usuario
 class Usuario {
@@ -11,7 +11,6 @@ class Usuario {
     private int edad;
     private boolean datosActualizados;
 
-    // Constructor para nuevo usuario (solo usuario y contraseña)
     public Usuario(String nombreUsuario, String contrasena) {
         this.nombreUsuario = nombreUsuario;
         this.contrasena = contrasena;
@@ -21,7 +20,6 @@ class Usuario {
         this.datosActualizados = false;
     }
 
-    // Constructor para cargar usuario desde TXT con todos los datos
     public Usuario(String nombreUsuario, String contrasena, String cedula, String direccion, int edad) {
         this.nombreUsuario = nombreUsuario;
         this.contrasena = contrasena;
@@ -31,12 +29,10 @@ class Usuario {
         this.datosActualizados = true;
     }
 
-    // Validar acceso del usuario
     public boolean Validar_Acceso(String usuario, String contrasena) {
         return nombreUsuario.equals(usuario) && this.contrasena.equals(contrasena);
     }
 
-    // Actualizar datos personales
     public void actualizarDatos(String cedula, String direccion, int edad) {
         this.cedula = cedula;
         this.direccion = direccion;
@@ -44,7 +40,6 @@ class Usuario {
         this.datosActualizados = true;
     }
 
-    // Getters
     public String GetNombreUsuario() { return nombreUsuario; }
     public String GetContrasena() { return contrasena; }
     public String getCedula() { return cedula; }
@@ -52,7 +47,6 @@ class Usuario {
     public int getEdad() { return edad; }
     public boolean tieneDatosActualizados() { return datosActualizados; }
 
-    // Formato para guardar en el TXT
     public String aLineaTxt() {
         if (datosActualizados) {
             return nombreUsuario + "," + contrasena + "," + cedula + "," + direccion + "," + edad;
@@ -74,7 +68,6 @@ public class Main extends JFrame {
     JTextField txtRegistroUsuario;
     JPasswordField txtRegistroContrasena;
 
-    // Campos para la actualización de datos
     JTextField txtCedula;
     JTextField txtDireccion;
     JTextField txtEdad;
@@ -83,16 +76,14 @@ public class Main extends JFrame {
 
     Usuario[] usuarios = new Usuario[20];
     int contadorUsuarios = 0;
-    Usuario usuarioLogueado = null; // Para saber quién está en el sistema
+    Usuario usuarioLogueado = null; 
 
-    // Constructor principal
     public Main() {
         setTitle("Sistema de Login");
-        setSize(700, 500); // ventana más grande
+        setSize(700, 500); 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         
-        // CARGAMOS LOS USUARIOS AL ABRIR EL PROGRAMA
         Cargar_Usuarios_Archivo(); 
 
         cardLayout = new CardLayout();
@@ -101,15 +92,14 @@ public class Main extends JFrame {
         panelPrincipal.add(CrearPantallaInicio(), "inicio");
         panelPrincipal.add(CrearPantallaLogin(), "login");
         panelPrincipal.add(CrearPantallaRegistro(), "registro");
-        panelPrincipal.add(CrearPantallaSesion(), "sesion"); // Nueva pantalla
-        panelPrincipal.add(CrearPantallaActualizar(), "actualizar"); // Nueva pantalla
+        panelPrincipal.add(CrearPantallaSesion(), "sesion"); 
+        panelPrincipal.add(CrearPantallaActualizar(), "actualizar"); 
 
         add(panelPrincipal);
 
         setVisible(true);
     }
 
-    // Pantalla de inicio (MENÚ PRINCIPAL)
     public JPanel CrearPantallaInicio() {
         JPanel panel = new JPanel();
         panel.setLayout(null);
@@ -142,7 +132,6 @@ public class Main extends JFrame {
         return panel;
     }
 
-    // Pantalla de login
     public JPanel CrearPantallaLogin() {
         JPanel contenedor = new JPanel(new GridBagLayout());
         JPanel panel = new JPanel(new GridBagLayout());
@@ -157,19 +146,14 @@ public class Main extends JFrame {
         JLabel titulo = new JLabel("Iniciar Sesión", SwingConstants.CENTER);
         titulo.setFont(new Font("Arial", Font.BOLD, 28));
 
-        gbc.gridx = 0;
-        gbc.gridy = y++;
-        gbc.gridwidth = 2;
+        gbc.gridx = 0; gbc.gridy = y++; gbc.gridwidth = 2;
         panel.add(titulo, gbc);
 
         gbc.gridwidth = 1;
 
-        // Usuario
         JLabel lblUsuario = new JLabel("Usuario:");
         lblUsuario.setFont(new Font("Arial", Font.PLAIN, 20));
-
-        gbc.gridx = 0;
-        gbc.gridy = y;
+        gbc.gridx = 0; gbc.gridy = y;
         panel.add(lblUsuario, gbc);
 
         gbc.gridx = 1;
@@ -178,12 +162,9 @@ public class Main extends JFrame {
         panel.add(txtLoginUsuario, gbc);
         y++;
 
-        // Contraseña
         JLabel lblContrasena = new JLabel("Contraseña:");
         lblContrasena.setFont(new Font("Arial", Font.PLAIN, 20));
-
-        gbc.gridx = 0;
-        gbc.gridy = y;
+        gbc.gridx = 0; gbc.gridy = y;
         panel.add(lblContrasena, gbc);
 
         gbc.gridx = 1;
@@ -192,15 +173,11 @@ public class Main extends JFrame {
         panel.add(txtLoginContrasena, gbc);
         y++;
 
-        gbc.gridx = 0;
-        gbc.gridy = y;
-        gbc.gridwidth = 2;
+        gbc.gridx = 0; gbc.gridy = y; gbc.gridwidth = 2;
 
         JPanel botones = new JPanel();
-
         JButton btnIngresar = new JButton("Ingresar");
         btnIngresar.setFont(new Font("Arial", Font.PLAIN, 18));
-
         JButton btnVolver = new JButton("Volver");
         btnVolver.setFont(new Font("Arial", Font.PLAIN, 18));
 
@@ -216,7 +193,6 @@ public class Main extends JFrame {
         return contenedor;
     }
 
-    // Pantalla de registro (SOLO USUARIO Y CONTRASEÑA)
     public JPanel CrearPantallaRegistro() {
         JPanel contenedor = new JPanel(new GridBagLayout());
         JPanel panel = new JPanel(new GridBagLayout());
@@ -231,19 +207,14 @@ public class Main extends JFrame {
         JLabel titulo = new JLabel("Registro de Usuario", SwingConstants.CENTER);
         titulo.setFont(new Font("Arial", Font.BOLD, 28));
 
-        gbc.gridx = 0;
-        gbc.gridy = y++;
-        gbc.gridwidth = 2;
+        gbc.gridx = 0; gbc.gridy = y++; gbc.gridwidth = 2;
         panel.add(titulo, gbc);
 
         gbc.gridwidth = 1;
 
-        // Nuevo usuario
         JLabel lblUsuario = new JLabel("Nuevo Usuario:");
         lblUsuario.setFont(new Font("Arial", Font.PLAIN, 20));
-
-        gbc.gridx = 0;
-        gbc.gridy = y;
+        gbc.gridx = 0; gbc.gridy = y;
         panel.add(lblUsuario, gbc);
 
         gbc.gridx = 1;
@@ -252,12 +223,9 @@ public class Main extends JFrame {
         panel.add(txtRegistroUsuario, gbc);
         y++;
 
-        // Nueva contraseña
         JLabel lblContrasena = new JLabel("Nueva Contraseña:");
         lblContrasena.setFont(new Font("Arial", Font.PLAIN, 20));
-
-        gbc.gridx = 0;
-        gbc.gridy = y;
+        gbc.gridx = 0; gbc.gridy = y;
         panel.add(lblContrasena, gbc);
 
         gbc.gridx = 1;
@@ -266,15 +234,11 @@ public class Main extends JFrame {
         panel.add(txtRegistroContrasena, gbc);
         y++;
 
-        gbc.gridx = 0;
-        gbc.gridy = y;
-        gbc.gridwidth = 2;
+        gbc.gridx = 0; gbc.gridy = y; gbc.gridwidth = 2;
 
         JPanel botones = new JPanel();
-
         JButton btnRegistrar = new JButton("Registrar");
         btnRegistrar.setFont(new Font("Arial", Font.PLAIN, 18));
-
         JButton btnVolver = new JButton("Volver");
         btnVolver.setFont(new Font("Arial", Font.PLAIN, 18));
 
@@ -290,7 +254,6 @@ public class Main extends JFrame {
         return contenedor;
     }
 
-    // Pantalla de Sesión (Menú de opciones)
     public JPanel CrearPantallaSesion() {
         JPanel panel = new JPanel();
         panel.setLayout(null);
@@ -319,7 +282,6 @@ public class Main extends JFrame {
 
         btnActualizar.addActionListener(e -> {
             lblTituloActualizar.setText("Actualizando datos de: " + usuarioLogueado.GetNombreUsuario());
-            // Si ya tiene datos, los mostramos en los campos
             if (usuarioLogueado.tieneDatosActualizados()) {
                 txtCedula.setText(usuarioLogueado.getCedula());
                 txtDireccion.setText(usuarioLogueado.getDireccion());
@@ -335,7 +297,7 @@ public class Main extends JFrame {
         btnVer.addActionListener(e -> Mostrar_Datos());
         
         btnCerrarSesion.addActionListener(e -> {
-            usuarioLogueado = null; // Cerramos sesión
+            usuarioLogueado = null; 
             txtLoginUsuario.setText("");
             txtLoginContrasena.setText("");
             cardLayout.show(panelPrincipal, "inicio");
@@ -344,7 +306,6 @@ public class Main extends JFrame {
         return panel;
     }
 
-    // Pantalla para actualizar Cédula, Dirección y Edad
     public JPanel CrearPantallaActualizar() {
         JPanel contenedor = new JPanel(new GridBagLayout());
         JPanel panel = new JPanel(new GridBagLayout());
@@ -409,7 +370,6 @@ public class Main extends JFrame {
         return contenedor;
     }
 
-    // Registrar usuario
     public void Registrar_Usuario() {
         String uNew = txtRegistroUsuario.getText().trim();
         String cNew = new String(txtRegistroContrasena.getPassword());
@@ -419,14 +379,11 @@ public class Main extends JFrame {
             return;
         }
 
-        // VALIDACIÓN: El nombre de usuario puede contener letras y espacios
-        // Se agregó un espacio en blanco antes de cerrar el corchete ]
         if (!uNew.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+")) {
             JOptionPane.showMessageDialog(null, "El nombre de usuario solo puede tener letras.");
             return;
         }
 
-        // Límite de contraseña de 8 a 12
         if (cNew.length() < 8 || cNew.length() > 12) {
             JOptionPane.showMessageDialog(null, "La contraseña debe tener entre 8 y 12 caracteres.");
             return;
@@ -438,7 +395,6 @@ public class Main extends JFrame {
         }
 
         usuarios[contadorUsuarios] = new Usuario(uNew, cNew);
-        // GUARDAMOS EL USUARIO EN EL TXT (Solo usuario y pass por ahora)
         Guardar_Usuario_Archivo(usuarios[contadorUsuarios]); 
         contadorUsuarios++;
 
@@ -449,7 +405,6 @@ public class Main extends JFrame {
         cardLayout.show(panelPrincipal, "inicio");
     }
 
-    // Iniciar sesión
     public void Iniciar_Sesion() {
         String usuario = txtLoginUsuario.getText();
         String contrasena = new String(txtLoginContrasena.getPassword());
@@ -460,7 +415,7 @@ public class Main extends JFrame {
         while (i < contadorUsuarios) {
             if (usuarios[i].Validar_Acceso(usuario, contrasena)) {
                 acceso = true;
-                usuarioLogueado = usuarios[i]; // Guardamos el usuario actual
+                usuarioLogueado = usuarios[i]; 
                 break;
             }
             i++;
@@ -474,31 +429,36 @@ public class Main extends JFrame {
         }
     }
 
-    // Lógica para guardar la actualización de datos
     public void Guardar_Actualizacion() {
         String ced = txtCedula.getText().trim();
         String dir = txtDireccion.getText().trim();
         String edadTxt = txtEdad.getText().trim();
 
-        // VALIDACIÓN DE CÉDULA: no vacía, solo números, EXACTAMENTE 10 DÍGITOS
+        // 1. Validar si la cédula está vacía, tiene letras o le faltan números (Tu mensaje original)
         if (ced.isEmpty() || !ced.matches("[0-9]+") || ced.length() != 10) {
             JOptionPane.showMessageDialog(null, "La cédula debe contener solo números y tener exactamente 10 dígitos.");
             return;
         }
 
-        // Validación de Cédula única (ignorando al propio usuario que edita)
+        // 2. Validar que la cédula sea matemáticamente correcta (El mensaje nuevo)
+        if (!Validar_Cedula(ced)) {
+            JOptionPane.showMessageDialog(null, "La cédula ingresada no es correcta o no es válida.");
+            return;
+        }
+
+        // 3. Validar si la cédula ya existe en otra cuenta
         if (Cedula_Existe(ced, usuarioLogueado.GetNombreUsuario())) {
             JOptionPane.showMessageDialog(null, "Esta cédula ya se encuentra registrada en otra cuenta.");
             return;
         }
 
-        // Validación de Dirección: no vacía, máximo 250
+        // 4. Validar la dirección
         if (dir.isEmpty() || dir.length() > 250) {
             JOptionPane.showMessageDialog(null, "La dirección no puede estar vacía y debe tener máximo 250 caracteres.");
             return;
         }
 
-        // Validación de Edad: min 18, max 65
+        // 5. Validar la Edad
         int edadInt;
         try {
             edadInt = Integer.parseInt(edadTxt);
@@ -511,17 +471,13 @@ public class Main extends JFrame {
             return;
         }
 
-        // Actualizamos los datos del objeto
         usuarioLogueado.actualizarDatos(ced, dir, edadInt);
-        
-        // Como se actualizaron datos, debemos reescribir todo el TXT
         Sobrescribir_Todos_Los_Usuarios();
 
         JOptionPane.showMessageDialog(null, "Datos actualizados correctamente.");
         cardLayout.show(panelPrincipal, "sesion");
     }
 
-    // Mostrar datos del usuario (MODIFICADO PARA MOSTRAR EL NOMBRE ARRIBA DE LA CÉDULA)
     public void Mostrar_Datos() {
         if (!usuarioLogueado.tieneDatosActualizados()) {
             JOptionPane.showMessageDialog(null, "Aún no has actualizado tus datos personales.");
@@ -535,12 +491,10 @@ public class Main extends JFrame {
         }
     }
 
-    // Validar dato ingresado
     public boolean Validar_Dato(String dato) {
         return dato != null && !dato.trim().isEmpty();
     }
 
-    // Verificar si usuario existe
     public boolean Usuario_Existe(String usuario) {
         int i = 0;
         while (i < contadorUsuarios) {
@@ -552,7 +506,6 @@ public class Main extends JFrame {
         return false;
     }
 
-    // Verificar si la cédula existe en OTRO usuario
     public boolean Cedula_Existe(String cedula, String usuarioAExcluir) {
         for (int i = 0; i < contadorUsuarios; i++) {
             if (usuarios[i].tieneDatosActualizados() && usuarios[i].getCedula().equals(cedula)) {
@@ -565,7 +518,35 @@ public class Main extends JFrame {
         return false;
     }
 
-    // Método para cargar los usuarios desde el archivo TXT al iniciar
+    public boolean Validar_Cedula(String cedula) {
+        if (cedula == null || cedula.length() != 10 || !cedula.matches("[0-9]+")) {
+            return false;
+        }
+        int provincia = Integer.parseInt(cedula.substring(0, 2));
+        if (provincia < 1 || (provincia > 24 && provincia != 30)) {
+            return false;
+        }
+        int tercerDigito = Integer.parseInt(cedula.substring(2, 3));
+        if (tercerDigito >= 6) {
+            return false; 
+        }
+        int[] coeficientes = {2, 1, 2, 1, 2, 1, 2, 1, 2};
+        int verificador = Integer.parseInt(cedula.substring(9, 10));
+        int suma = 0;
+        int digito;
+        for (int i = 0; i < 9; i++) {
+            digito = Integer.parseInt(cedula.substring(i, i + 1)) * coeficientes[i];
+            if (digito > 9) {
+                digito -= 9;
+            }
+            suma += digito;
+        }
+        int modulo = suma % 10;
+        int resultado = (modulo == 0) ? 0 : 10 - modulo;
+
+        return resultado == verificador;
+    }
+
     public void Cargar_Usuarios_Archivo() {
         try {
             File archivo = new File("usuarios.txt");
@@ -591,7 +572,6 @@ public class Main extends JFrame {
         }
     }
 
-    // Método para guardar un nuevo usuario en el archivo TXT (Anexar)
     public void Guardar_Usuario_Archivo(Usuario u) {
         try {
             FileWriter fw = new FileWriter("usuarios.txt", true); 
@@ -602,10 +582,9 @@ public class Main extends JFrame {
         }
     }
 
-    // Método para sobrescribir todo el TXT (Cuando se actualizan datos)
     public void Sobrescribir_Todos_Los_Usuarios() {
         try {
-            FileWriter fw = new FileWriter("usuarios.txt", false); // false = sobrescribir
+            FileWriter fw = new FileWriter("usuarios.txt", false); 
             for (int i = 0; i < contadorUsuarios; i++) {
                 fw.write(usuarios[i].aLineaTxt() + "\n");
             }
@@ -615,7 +594,6 @@ public class Main extends JFrame {
         }
     }
 
-    // Método principal
     public static void main(String[] args) {
         new Main();
     }
