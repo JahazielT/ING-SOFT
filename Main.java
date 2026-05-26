@@ -212,7 +212,8 @@ public class Main extends JFrame {
 
         gbc.gridwidth = 1;
 
-        JLabel lblUsuario = new JLabel("Nuevo Usuario:");
+        // --- LÍNEA CORREGIDA ---
+        JLabel lblUsuario = new JLabel("Usuario:");
         lblUsuario.setFont(new Font("Arial", Font.PLAIN, 20));
         gbc.gridx = 0; gbc.gridy = y;
         panel.add(lblUsuario, gbc);
@@ -223,7 +224,8 @@ public class Main extends JFrame {
         panel.add(txtRegistroUsuario, gbc);
         y++;
 
-        JLabel lblContrasena = new JLabel("Nueva Contraseña:");
+        // --- LÍNEA CORREGIDA ---
+        JLabel lblContrasena = new JLabel("Contraseña:");
         lblContrasena.setFont(new Font("Arial", Font.PLAIN, 20));
         gbc.gridx = 0; gbc.gridy = y;
         panel.add(lblContrasena, gbc);
@@ -434,31 +436,26 @@ public class Main extends JFrame {
         String dir = txtDireccion.getText().trim();
         String edadTxt = txtEdad.getText().trim();
 
-        // 1. Validar si la cédula está vacía, tiene letras o le faltan números (Tu mensaje original)
         if (ced.isEmpty() || !ced.matches("[0-9]+") || ced.length() != 10) {
             JOptionPane.showMessageDialog(null, "La cédula debe contener solo números y tener exactamente 10 dígitos.");
             return;
         }
 
-        // 2. Validar que la cédula sea matemáticamente correcta (El mensaje nuevo)
         if (!Validar_Cedula(ced)) {
             JOptionPane.showMessageDialog(null, "La cédula ingresada no es correcta o no es válida.");
             return;
         }
 
-        // 3. Validar si la cédula ya existe en otra cuenta
         if (Cedula_Existe(ced, usuarioLogueado.GetNombreUsuario())) {
             JOptionPane.showMessageDialog(null, "Esta cédula ya se encuentra registrada en otra cuenta.");
             return;
         }
 
-        // 4. Validar la dirección
         if (dir.isEmpty() || dir.length() > 250) {
             JOptionPane.showMessageDialog(null, "La dirección no puede estar vacía y debe tener máximo 250 caracteres.");
             return;
         }
 
-        // 5. Validar la Edad
         int edadInt;
         try {
             edadInt = Integer.parseInt(edadTxt);
